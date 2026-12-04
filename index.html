@@ -1,1167 +1,1194 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, Emily | First Lady • December 4</title>
-
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <title>Happy Birthday Emily — First Lady</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            wine: {
-              950: '#1D040E',
-              900: '#3B0A1E',
-              800: '#5C0F2E',
-              700: '#78163D',
-            },
-            blush: {
-              50: '#FCE4EC',
-              100: '#F7C6D9',
-              200: '#F2A3C2',
-            },
-            gold: {
-              100: '#F3D58D',
-              200: '#E5BE5C',
-              300: '#D4AF37',
-              400: '#B59024',
-            },
-            ivory: '#FFF8F2',
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
-    /* ==========================================================================
-       BASE & LUXURY THEME STYLES
-       ========================================================================== */
     :root {
-      --wine-deep: #3B0A1E;
-      --wine-rich: #5C0F2E;
-      --blush-soft: #F7C6D9;
-      --blush-pale: #FCE4EC;
-      --gold-main: #D4AF37;
-      --gold-light: #F3D58D;
+      --wine-deep: #240612;
+      --wine-mid: #4a0e26;
+      --wine-soft: #6b1839;
+      --blush: #f7c6d9;
+      --pink-glow: #ff8fb8;
+      --gold: #e6c27a;
+      --gold-bright: #f8e1a6;
+      --cream: #fff6f9;
+      --glass: rgba(36, 6, 18, 0.62);
+      --glass-border: rgba(230, 194, 122, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background: radial-gradient(circle at 50% 0%, #5C0F2E 0%, #3B0A1E 45%, #1D040E 100%);
-      color: #FFF8F2;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--cream);
+      background-color: var(--wine-deep);
       overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
+      min-height: 100vh;
+      line-height: 1.7;
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #1D040E;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #D4AF37, #F3D58D, #B59024);
-      border-radius: 999px;
-    }
-
-    /* Metallic Gold Text Gradient */
-    .text-gold-gradient {
-      background: linear-gradient(135deg, #F3D58D 0%, #D4AF37 45%, #FFF2C6 70%, #B59024 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    /* Fixed Background Photo + Luxury Wine Overlay */
+    .bg-photo-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image: url('bg.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: scale(1.03);
     }
 
-    /* Luxury Glassmorphism Card */
-    .glass-wine {
-      background: linear-gradient(145deg, rgba(92, 15, 46, 0.65), rgba(29, 4, 14, 0.82));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(243, 213, 141, 0.16);
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 143, 184, 0.22), transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(230, 194, 122, 0.16), transparent 55%),
+        linear-gradient(180deg, rgba(36, 6, 18, 0.72) 0%, rgba(58, 12, 31, 0.76) 50%, rgba(26, 4, 13, 0.86) 100%);
+      backdrop-filter: blur(2px);
     }
 
-    /* Gold Shimmer Button */
+    #sparkle-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* Welcome Gate */
+    #welcome-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at center, rgba(74, 14, 38, 0.88), rgba(24, 3, 12, 0.96));
+      backdrop-filter: blur(10px);
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #welcome-gate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-card {
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      padding: 48px 32px;
+      border-radius: 28px;
+      background: rgba(45, 8, 23, 0.75);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .gate-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .gate-card h1 {
+      font-size: clamp(2.4rem, 7vw, 3.6rem);
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .gate-card h1 span {
+      color: var(--gold-bright);
+      font-style: italic;
+    }
+
+    .gate-card p {
+      font-size: 0.95rem;
+      color: var(--blush);
+      margin-bottom: 30px;
+    }
+
     .btn-gold {
-      background: linear-gradient(135deg, #D4AF37 0%, #F3D58D 50%, #C59B27 100%);
-      background-size: 200% auto;
-      color: #2B0714;
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
-    }
-    .btn-gold:hover {
-      background-position: right center;
-      transform: translateY(-2px);
-      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.45);
-    }
-    .btn-gold:active {
-      transform: translateY(0);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 34px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--wine-deep);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), #c89b4b);
+      box-shadow: 0 10px 30px rgba(230, 194, 122, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    /* ==========================================================================
-       SCROLL REVEAL ANIMATIONS
-       ========================================================================== */
+    .btn-gold:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 36px rgba(230, 194, 122, 0.5);
+    }
+
+    /* Floating Audio Control */
+    .music-toggle {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(36, 6, 18, 0.72);
+      backdrop-filter: blur(10px);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .music-toggle:hover {
+      background: rgba(74, 14, 38, 0.9);
+      transform: scale(1.03);
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      padding: 96px 20px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
     .reveal {
       opacity: 0;
-      transform: translateY(34px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(32px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
     }
+
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* ==========================================================================
-       3D FLIP CARDS ("WHY YOU'RE MY FIRST LADY")
-       ========================================================================== */
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 5.5vw, 3.3rem);
+      color: var(--cream);
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      max-width: 560px;
+      margin: 12px auto 0;
+      font-size: 0.94rem;
+      color: var(--blush);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 110px;
+    }
+
+    .hero-badge {
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(36, 6, 18, 0.55);
+      color: var(--gold-bright);
+      font-size: 0.76rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 9vw, 5.4rem);
+      line-height: 1.04;
+      color: var(--cream);
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero h1 em {
+      color: var(--gold-bright);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      max-width: 600px;
+      margin: 22px auto 36px;
+      font-size: clamp(0.96rem, 2.4vw, 1.1rem);
+      color: var(--blush);
+    }
+
+    .scroll-cue {
+      margin-top: 24px;
+      font-size: 0.75rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.85;
+      animation: bounce 2.2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+
+    /* Flip Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
     .flip-card {
-      perspective: 1200px;
+      perspective: 1100px;
+      height: 250px;
       cursor: pointer;
     }
-    .flip-card-inner {
+
+    .flip-inner {
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 265px;
-      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
     }
-    .flip-card.flipped .flip-card-inner {
+
+    .flip-card.flipped .flip-inner {
       transform: rotateY(180deg);
     }
-    .flip-card-front,
-    .flip-card-back {
+
+    .flip-front,
+    .flip-back {
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 1.35rem;
+      border-radius: 22px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
     }
-    .flip-card-back {
+
+    .flip-front {
+      background: linear-gradient(145deg, rgba(74, 14, 38, 0.78), rgba(36, 6, 18, 0.84));
+      backdrop-filter: blur(8px);
+    }
+
+    .card-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: var(--gold-bright);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .card-tap {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blush);
+      opacity: 0.85;
+    }
+
+    .flip-back {
       transform: rotateY(180deg);
-      background: linear-gradient(145deg, rgba(92, 15, 46, 0.94), rgba(29, 4, 14, 0.98));
-      border: 1px solid rgba(243, 213, 141, 0.58);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48), 0 0 26px rgba(212, 175, 55, 0.18);
+      background: linear-gradient(145deg, rgba(107, 24, 57, 0.92), rgba(45, 8, 23, 0.94));
+      border-color: var(--gold);
     }
 
-    /* ==========================================================================
-       VIDEO REEL SHIMMER PLACEHOLDER
-       ========================================================================== */
-    .reel-shimmer {
-      background: linear-gradient(
-        135deg,
-        #3B0A1E 0%,
-        #5C0F2E 35%,
-        rgba(247, 198, 217, 0.24) 50%,
-        #5C0F2E 65%,
-        #2A0614 100%
-      );
-      background-size: 250% 250%;
-      animation: reelShimmer 5.5s ease-in-out infinite;
-    }
-    @keyframes reelShimmer {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    .flip-back p {
+      font-size: 0.96rem;
+      color: var(--cream);
+      line-height: 1.65;
     }
 
-    /* ==========================================================================
-       BIRTHDAY CAKE & FLICKERING CANDLES
-       ========================================================================== */
-    .candle-flame {
-      transform-origin: center bottom;
-      animation: flicker 1.1s infinite alternate ease-in-out;
-      filter: drop-shadow(0 0 10px rgba(255, 210, 100, 0.95));
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-    .candle-flame.out {
-      opacity: 0;
-      transform: scale(0.2);
-      animation: none;
-    }
-    @keyframes flicker {
-      0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
-      50% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 1; }
-      100% { transform: scale(0.96, 1.06) rotate(-1deg); opacity: 0.9; }
+    /* Video Reels (2 Videos Centered) */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 28px;
+      max-width: 720px;
+      margin: 0 auto;
     }
 
-    .smoke-wisp {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .smoke-wisp.rising {
-      animation: smokeRise 2s ease-out forwards;
-    }
-    @keyframes smokeRise {
-      0% { opacity: 0.75; transform: translateY(0) scale(0.8); }
-      60% { opacity: 0.4; transform: translateY(-28px) translateX(6px) scale(1.3); }
-      100% { opacity: 0; transform: translateY(-54px) translateX(-4px) scale(1.7); }
+    .video-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
-    /* ==========================================================================
-       MUSIC EQUALIZER BARS & WELCOME CURTAIN
-       ========================================================================== */
-    .eq-bar {
-      width: 3px;
-      background: #F3D58D;
-      border-radius: 99px;
-      height: 6px;
-      transition: height 0.2s ease;
-    }
-    .playing .eq-bar:nth-child(1) { animation: eqBounce 0.8s infinite ease-in-out; }
-    .playing .eq-bar:nth-child(2) { animation: eqBounce 0.6s infinite ease-in-out 0.15s; }
-    .playing .eq-bar:nth-child(3) { animation: eqBounce 0.9s infinite ease-in-out 0.3s; }
-    @keyframes eqBounce {
-      0%, 100% { height: 5px; }
-      50% { height: 16px; }
+    .video-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-bright);
     }
 
-    #welcome-gate {
-      transition: opacity 0.9s ease, visibility 0.9s ease;
+    .video-thumb-wrap {
+      position: relative;
+      aspect-ratio: 9 / 14;
+      background: #17030b;
+      overflow: hidden;
     }
-    #welcome-gate.opened {
+
+    .video-thumb-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.84);
+      transition: transform 0.5s ease;
+    }
+
+    .video-card:hover .video-thumb-wrap video {
+      transform: scale(1.04);
+    }
+
+    .play-pill {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, transparent 45%, rgba(24, 3, 12, 0.78) 100%);
+    }
+
+    .play-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(230, 194, 122, 0.92);
+      color: var(--wine-deep);
+      font-size: 1.35rem;
+      padding-left: 4px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease;
+    }
+
+    .video-card:hover .play-icon {
+      transform: scale(1.1);
+    }
+
+    .video-meta {
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    .video-meta h3 {
+      font-size: 1.4rem;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .video-meta p {
+      font-size: 0.85rem;
+      color: var(--blush);
+    }
+
+    /* Video Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 2, 8, 0.92);
+      backdrop-filter: blur(10px);
       opacity: 0;
       visibility: hidden;
-      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-content {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0d0207;
+      border: 1px solid var(--gold);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-content video {
+      width: 100%;
+      max-height: 76vh;
+      display: block;
+      background: #000;
+    }
+
+    .lightbox-caption {
+      padding: 14px 18px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--blush);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(36, 6, 18, 0.85);
+      color: var(--gold-bright);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Mystery Golden Envelope */
+    .envelope-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 44px 28px;
+      border-radius: 28px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.4);
+    }
+
+    .envelope-box {
+      width: 120px;
+      height: 86px;
+      margin: 0 auto 24px;
+      position: relative;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      box-shadow: 0 12px 30px rgba(230, 194, 122, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-box:hover {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    .secret-reveal {
+      margin-top: 22px;
+      padding: 22px 20px;
+      border-radius: 18px;
+      background: rgba(107, 24, 57, 0.55);
+      border: 1px dashed var(--gold);
+      display: none;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .secret-reveal.shown {
+      display: block;
+    }
+
+    .secret-reveal p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-style: italic;
+      color: var(--gold-bright);
+      line-height: 1.35;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Interactive Birthday Cake & Candles */
+    .cake-stage {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 48px 26px;
+      border-radius: 28px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+
+    .candles-row {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: -4px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .candle {
+      width: 14px;
+      height: 54px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, #fff4f8, var(--blush), var(--gold));
+      position: relative;
+      cursor: pointer;
+    }
+
+    .flame {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 22px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 50% 70%, #fffbe0, #ffbe4f 55%, #ff6a88 100%);
+      box-shadow: 0 0 18px #ffbe4f, 0 0 32px rgba(255, 190, 79, 0.7);
+      animation: flicker 0.9s infinite alternate ease-in-out;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .candle.out .flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1);
+      animation: none;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.08, 0.94) rotate(2deg); }
+    }
+
+    .cake-body {
+      width: 220px;
+      margin: 0 auto 28px;
+    }
+
+    .cake-top {
+      height: 26px;
+      border-radius: 16px 16px 6px 6px;
+      background: linear-gradient(90deg, var(--blush), #ffe3ee, var(--blush));
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .cake-base {
+      height: 68px;
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(180deg, var(--wine-soft), var(--wine-mid));
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--gold-bright);
+      font-size: 1.25rem;
+    }
+
+    .wish-status {
+      margin-top: 18px;
+      min-height: 28px;
+      font-size: 0.95rem;
+      color: var(--gold-bright);
+    }
+
+    /* Closing Letter */
+    .letter-card {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 34px;
+      border-radius: 28px;
+      background: rgba(36, 6, 18, 0.76);
+      border: 1px solid var(--gold);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.45);
+    }
+
+    .letter-card p {
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+      color: var(--cream);
+    }
+
+    .letter-sign {
+      margin-top: 28px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-style: italic;
+      color: var(--gold-bright);
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px 56px;
+      font-size: 0.8rem;
+      color: rgba(247, 198, 217, 0.72);
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 74px 18px; }
+      .letter-card { padding: 34px 22px; }
+      .flip-card { height: 230px; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-gold-300 selection:text-wine-950">
+<body>
 
-  <!-- ========================================================================
-       TOP GOLD SCROLL PROGRESS BAR
-       ======================================================================== -->
-  <div class="fixed top-0 left-0 w-full h-1 z-50 bg-wine-950/60">
-    <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-gold-400 via-gold-100 to-blush-100 transition-all duration-150"></div>
-  </div>
+  <!-- Background Photo & Luxury Overlay -->
+  <div class="bg-photo-layer" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
 
-  <!-- ========================================================================
-       OPTIONAL CUSTOM AUDIO FILE
-       To use your own MP3 song instead of the built-in music-box melody:
-       1. Place your MP3 file in the same folder and name it "song.mp3".
-       2. In the JavaScript below, change USE_CUSTOM_AUDIO = true;
-       ======================================================================== -->
-  <audio id="custom-song" src="song.mp3" loop preload="auto"></audio>
+  <!-- Optional Custom MP3 Audio -->
+  <audio id="custom-audio" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
 
-  <!-- Ambient Background Canvas (Floating Gold Sparkles & Soft Blush Hearts) -->
-  <canvas id="ambient-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <!-- Music Control Button -->
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Toggle music">
+    <span id="music-icon">♪</span>
+    <span id="music-label">Music: Off</span>
+  </button>
 
-  <!-- Celebratory Confetti Canvas -->
-  <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
-
-  <!-- ========================================================================
-       1. WELCOME GATE / OPENING CURTAIN
-       ======================================================================== -->
-  <div id="welcome-gate" class="fixed inset-0 z-40 flex items-center justify-center p-6 bg-gradient-to-b from-wine-950 via-wine-900 to-wine-950">
-    <div class="relative max-w-md w-full text-center glass-wine rounded-3xl p-8 sm:p-10 border border-gold-300/45">
-      <div class="w-16 h-16 mx-auto mb-6 rounded-full border border-gold-300/55 bg-wine-800/70 flex items-center justify-center shadow-lg">
-        <span class="text-3xl" aria-hidden="true">👑</span>
-      </div>
-
-      <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-blush-100 mb-3">
-        December 4 • A Special Celebration
-      </p>
-      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-gold-gradient leading-tight mb-2">
-        Happy Birthday, Emily
-      </h1>
-      <p class="font-serif italic text-lg sm:text-xl text-blush-50/90 mb-6">
-        My First Lady
-      </p>
-      <p class="text-sm text-ivory/75 leading-relaxed mb-8">
-        Turn your sound on, take a deep breath, and step into a little birthday world made just for you today.
-      </p>
-
-      <button id="enter-world-btn" type="button" class="btn-gold w-full py-4 px-6 rounded-full font-semibold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2 cursor-pointer">
-        <span>Tap to Open Your Day, First Lady</span>
-        <span aria-hidden="true">✨</span>
-      </button>
+  <!-- Welcome Gate -->
+  <div id="welcome-gate">
+    <div class="gate-card">
+      <div class="gate-tag">December 4th • Royal Edition</div>
+      <h1>Happy Birthday,<br /><span>First Lady</span></h1>
+      <p>A little luxury scroll-world made just for you, Emily. Tap below to enter your day.</p>
+      <button class="btn-gold" id="enter-btn" type="button">Open Your World ✨</button>
     </div>
   </div>
 
-  <!-- ========================================================================
-       FLOATING MUSIC PLAYER (TOP-RIGHT)
-       ======================================================================== -->
-  <div class="fixed top-4 right-4 sm:top-6 sm:right-6 z-30">
-    <button id="music-toggle-btn" type="button" aria-label="Toggle birthday music" class="glass-wine px-4 py-2.5 rounded-full flex items-center gap-3 text-xs sm:text-sm font-medium text-gold-100 hover:border-gold-100/70 transition cursor-pointer">
-      <div id="music-eq" class="flex items-end gap-0.5 h-4">
-        <span class="eq-bar"></span>
-        <span class="eq-bar"></span>
-        <span class="eq-bar"></span>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">Celebrating Emily</div>
+    <h1>To My <em>First Lady</em></h1>
+    <p class="hero-subtitle">
+      Today is all about your light, your smile, and every beautiful dream ahead of you.
+      Scroll slowly—every piece here was made with you in mind.
+    </p>
+    <div class="scroll-cue">Scroll to explore ↓</div>
+  </section>
+
+  <!-- Why You're My First Lady -->
+  <section class="reveal">
+    <div class="section-header">
+      <span class="section-kicker">Five Reasons</span>
+      <h2 class="section-title">Why You're My First Lady</h2>
+      <p class="section-sub">Tap each card to flip and read what makes you unforgettable.</p>
+    </div>
+    <div class="cards-grid" id="reasons-grid"></div>
+  </section>
+
+  <!-- Video Reels (Only 2 Videos) -->
+  <section class="reveal">
+    <div class="section-header">
+      <span class="section-kicker">In Motion</span>
+      <h2 class="section-title">Moments of You</h2>
+      <p class="section-sub">Tap either reel to watch in full screen.</p>
+    </div>
+    <div class="video-grid" id="video-grid"></div>
+  </section>
+
+  <!-- Mystery Secret Envelope -->
+  <section class="reveal">
+    <div class="section-header">
+      <span class="section-kicker">A Little Whisper</span>
+      <h2 class="section-title">For Your Eyes Only</h2>
+    </div>
+    <div class="envelope-wrap">
+      <div class="envelope-box" id="envelope-btn" role="button" tabindex="0" aria-label="Open secret note">
+        ✉️
       </div>
-      <span id="music-label">Play Music</span>
-    </button>
-  </div>
-
-  <!-- ========================================================================
-       MAIN SCROLL WORLD CONTENT
-       ======================================================================== -->
-  <main class="relative z-10">
-
-    <!-- ======================================================================
-         2. HERO SECTION
-         ====================================================================== -->
-    <section id="hero" class="min-h-screen flex flex-col items-center justify-center text-center px-6 py-24 relative">
-      <div class="max-w-3xl mx-auto reveal">
-        <!-- Gold FIRST LADY Badge -->
-        <div class="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-full border border-gold-300/60 bg-wine-800/60 text-gold-100 text-xs sm:text-sm font-semibold tracking-[0.28em] uppercase mb-5 shadow-lg">
-          <span>👑</span>
-          <span>FIRST LADY</span>
-          <span>👑</span>
-        </div>
-
-        <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-blush-100/90 mb-5">
-          December 4
-        </p>
-
-        <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold text-gold-gradient leading-[1.12] tracking-tight mb-6">
-          Happy Birthday,<br />Emily
-        </h1>
-
-        <p class="text-base sm:text-lg md:text-xl text-blush-50/90 max-w-xl mx-auto leading-relaxed font-light mb-10">
-          Today is all about celebrating the light, grace, and joy you bring into the world—and into my life every single day.
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button id="hero-confetti-btn" type="button" class="btn-gold px-8 py-4 rounded-full font-semibold text-sm sm:text-base tracking-wide cursor-pointer">
-            Celebrate With Confetti ✨
-          </button>
-          <a href="#first-lady" class="px-7 py-4 rounded-full border border-gold-300/45 text-gold-100 hover:bg-wine-800/60 transition text-sm sm:text-base">
-            Scroll Your World ↓
-          </a>
-        </div>
+      <p style="color: var(--blush); font-size: 0.92rem;">Tap the golden envelope to reveal your birthday hint.</p>
+      <div class="secret-reveal" id="secret-reveal">
+        <p>“Something good is coming today… if you believe.”</p>
       </div>
+    </div>
+  </section>
 
-      <!-- Smooth Scroll Indicator -->
-      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-blush-100/75 text-xs tracking-widest uppercase animate-bounce">
-        <span>Scroll to explore</span>
-        <span>↓</span>
+  <!-- Interactive Birthday Candles -->
+  <section class="reveal">
+    <div class="section-header">
+      <span class="section-kicker">Make A Wish</span>
+      <h2 class="section-title">Blow Out Your Candles</h2>
+      <p class="section-sub">Close your eyes, make your biggest wish, and tap the flames (or the button below).</p>
+    </div>
+    <div class="cake-stage">
+      <div class="candles-row" id="candles-row">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
       </div>
-    </section>
-
-    <!-- ======================================================================
-         3. INTERACTIVE 3D FLIP CARDS — "WHY YOU'RE MY FIRST LADY"
-         ====================================================================== -->
-    <section id="first-lady" class="py-24 sm:py-32 px-5 sm:px-8 max-w-6xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-        <p class="text-xs uppercase tracking-[0.28em] text-gold-100 mb-3">01 — 05</p>
-        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-gold-gradient mb-4">
-          Why You're My First Lady
-        </h2>
-        <p class="text-sm sm:text-base text-blush-50/80">
-          Tap each wine-and-gold card to flip it open and read a note written just for you.
-        </p>
+      <div class="cake-body">
+        <div class="cake-top"></div>
+        <div class="cake-base">First Lady</div>
       </div>
+      <button class="btn-gold" id="blow-btn" type="button">Blow Out Candles 🎂</button>
+      <div class="wish-status" id="wish-status"></div>
+    </div>
+  </section>
 
-      <div id="reasons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        <!-- Rendered dynamically from REASONS array in JS -->
-      </div>
-    </section>
+  <!-- Closing Letter -->
+  <section class="reveal">
+    <div class="section-header">
+      <span class="section-kicker">From My Heart</span>
+      <h2 class="section-title">Happy Birthday, Emily</h2>
+    </div>
+    <div class="letter-card">
+      <p>Dear Emily,</p>
+      <p>
+        Watching you step into a brand new year is genuinely one of my favorite things.
+        You carry a warmth and grace that makes every space brighter just by you being in it.
+      </p>
+      <p>
+        My prayer for you today is simple and huge: may God Almighty bless every step you take,
+        protect your peace, and bring all of your big girlie dreams to life in ways that leave you smiling every single day.
+      </p>
+      <p>
+        Enjoy every second of today, First Lady. You deserve the softest, sweetest, most unforgettable birthday.
+      </p>
+      <div class="letter-sign">Always rooting for you ✨</div>
+    </div>
+  </section>
 
-    <!-- ======================================================================
-         4. VIDEO MOMENTS GALLERY ("HER FAVORITE REELS / MOVING MEMORIES")
-         ====================================================================== -->
-    <section id="video-moments" class="py-24 sm:py-32 px-5 sm:px-8 max-w-6xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-        <p class="text-xs uppercase tracking-[0.28em] text-gold-100 mb-3">Moving Memories</p>
-        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-gold-gradient mb-4">
-          Her Favorite Reels
-        </h2>
-        <p class="text-sm sm:text-base text-blush-50/80">
-          Every clip of you is my favorite movie. Tap any reel below to watch in full screen.
-        </p>
-      </div>
+  <footer>Made with love for Emily • Happy Birthday First Lady</footer>
 
-      <div id="video-gallery" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
-        <!-- Rendered dynamically from VIDEOS array in JS -->
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         5. MYSTERY SURPRISE TEASER ("SOMETHING GOOD IS COMING TODAY...")
-         ====================================================================== -->
-    <section id="mystery-teaser" class="py-24 sm:py-32 px-5 sm:px-8 max-w-4xl mx-auto">
-      <div class="text-center max-w-xl mx-auto mb-12 reveal">
-        <p class="text-xs uppercase tracking-[0.28em] text-gold-100 mb-3">A Secret Note</p>
-        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-gold-gradient mb-3">
-          One Little Whisper
-        </h2>
-      </div>
-
-      <div class="reveal">
-        <div id="mystery-envelope" role="button" tabindex="0" class="relative overflow-hidden rounded-3xl p-8 sm:p-14 text-center border-2 border-gold-300/60 bg-gradient-to-br from-wine-800/90 via-wine-900/95 to-wine-950 shadow-[0_0_55px_rgba(212,175,55,0.22)] cursor-pointer transition hover:scale-[1.01]">
-          <!-- Locked Envelope State -->
-          <div id="mystery-locked">
-            <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gold-300/15 border border-gold-300/60 flex items-center justify-center text-4xl animate-pulse">
-              💌
-            </div>
-            <p class="text-xs uppercase tracking-[0.26em] text-gold-100 mb-3">Sealed For Emily</p>
-            <h3 class="font-serif text-2xl sm:text-4xl font-semibold text-gold-gradient mb-4">
-              Tap to Unwrap Your Secret Note
-            </h3>
-            <p class="text-sm sm:text-base text-blush-50/80 max-w-md mx-auto mb-7">
-              There's a tiny birthday secret waiting inside this golden envelope.
-            </p>
-            <span class="inline-block btn-gold px-8 py-3.5 rounded-full text-sm font-semibold">
-              Open Envelope ✨
-            </span>
-          </div>
-
-          <!-- Revealed Secret State -->
-          <div id="mystery-revealed" class="hidden">
-            <div class="text-4xl sm:text-5xl mb-5">✨🌹✨</div>
-            <p class="text-xs uppercase tracking-[0.28em] text-blush-100 mb-3">Just Between Us</p>
-            <h3 class="font-serif text-2xl sm:text-4xl font-semibold text-gold-gradient leading-snug mb-5">
-              Something good is coming today… if you believe.
-            </h3>
-            <p class="text-base sm:text-lg text-blush-50/90 max-w-lg mx-auto leading-relaxed font-light">
-              Keep your eyes open and your heart ready, First Lady. Today still has a little magic left for you.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         6. INTERACTIVE BIRTHDAY WISH & CANDLES
-         ====================================================================== -->
-    <section id="make-a-wish" class="py-24 sm:py-32 px-5 sm:px-8 max-w-4xl mx-auto text-center">
-      <div class="reveal mb-10">
-        <p class="text-xs uppercase tracking-[0.28em] text-gold-100 mb-3">Make a Wish</p>
-        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-gold-gradient mb-4">
-          Blow Out Your Candles
-        </h2>
-        <p id="cake-instruction" class="text-sm sm:text-base text-blush-50/85 max-w-lg mx-auto">
-          Close your eyes, make a wish for your new year, and tap each candle (or the button below) to blow them out.
-        </p>
-      </div>
-
-      <!-- Interactive SVG Pink-and-Gold Birthday Cake -->
-      <div class="reveal flex flex-col items-center justify-center mb-10">
-        <div class="relative w-64 sm:w-72 h-64 sm:h-72 flex items-center justify-center">
-          <svg viewBox="0 0 260 250" class="w-full h-full drop-shadow-[0_18px_35px_rgba(0,0,0,0.55)]" aria-label="Interactive birthday cake with three candles">
-            <!-- Gold Cake Plate -->
-            <ellipse cx="130" cy="222" rx="108" ry="16" fill="#D4AF37" opacity="0.92" />
-            <ellipse cx="130" cy="219" rx="96" ry="11" fill="#F3D58D" />
-
-            <!-- Bottom Cake Tier (Deep Wine & Gold) -->
-            <rect x="46" y="152" width="168" height="65" rx="14" fill="#5C0F2E" stroke="#D4AF37" stroke-width="2" />
-            <path d="M52 208 Q130 220 208 208" fill="none" stroke="#F3D58D" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" />
-
-            <!-- Top Cake Tier (Blush Pink) -->
-            <rect x="66" y="102" width="128" height="54" rx="12" fill="#F7C6D9" stroke="#F3D58D" stroke-width="2" />
-            <!-- Ivory Frosting Drip -->
-            <path d="M66 116 Q78 134 90 118 Q104 138 118 120 Q130 136 144 118 Q158 136 172 118 Q184 132 194 116 L194 108 Q194 102 186 102 L74 102 Q66 102 66 108 Z" fill="#FFF8F2" opacity="0.96" />
-
-            <!-- Candle 1 -->
-            <g class="candle-group cursor-pointer" data-candle="0">
-              <rect x="92" y="64" width="10" height="38" rx="3" fill="#F3D58D" stroke="#D4AF37" stroke-width="1" />
-              <line x1="97" y1="64" x2="97" y2="57" stroke="#3B0A1E" stroke-width="1.5" />
-              <path class="candle-flame" d="M97 34 C104 45 104 54 97 57 C90 54 90 45 97 34 Z" fill="#FFD166" />
-              <path class="candle-flame" d="M97 42 C100 48 100 53 97 55 C94 53 94 48 97 42 Z" fill="#FFF8F2" />
-              <circle class="smoke-wisp" cx="97" cy="48" r="5" fill="#FCE4EC" />
-            </g>
-
-            <!-- Candle 2 (Center) -->
-            <g class="candle-group cursor-pointer" data-candle="1">
-              <rect x="125" y="56" width="10" height="46" rx="3" fill="#FCE4EC" stroke="#D4AF37" stroke-width="1" />
-              <line x1="130" y1="56" x2="130" y2="49" stroke="#3B0A1E" stroke-width="1.5" />
-              <path class="candle-flame" d="M130 26 C137 37 137 46 130 49 C123 46 123 37 130 26 Z" fill="#FFD166" />
-              <path class="candle-flame" d="M130 34 C133 40 133 45 130 47 C127 45 127 40 130 34 Z" fill="#FFF8F2" />
-              <circle class="smoke-wisp" cx="130" cy="40" r="5" fill="#FCE4EC" />
-            </g>
-
-            <!-- Candle 3 -->
-            <g class="candle-group cursor-pointer" data-candle="2">
-              <rect x="158" y="64" width="10" height="38" rx="3" fill="#F3D58D" stroke="#D4AF37" stroke-width="1" />
-              <line x1="163" y1="64" x2="163" y2="57" stroke="#3B0A1E" stroke-width="1.5" />
-              <path class="candle-flame" d="M163 34 C170 45 170 54 163 57 C156 54 156 45 163 34 Z" fill="#FFD166" />
-              <path class="candle-flame" d="M163 42 C166 48 166 53 163 55 C160 53 160 48 163 42 Z" fill="#FFF8F2" />
-              <circle class="smoke-wisp" cx="163" cy="48" r="5" fill="#FCE4EC" />
-            </g>
-          </svg>
-        </div>
-
-        <button id="blow-candles-btn" type="button" class="btn-gold px-8 py-4 rounded-full font-semibold text-sm sm:text-base tracking-wide cursor-pointer mt-2">
-          Blow Out All Candles 🌬️
-        </button>
-
-        <div id="wish-granted-banner" class="hidden mt-6 px-6 py-4 rounded-2xl glass-wine border border-gold-300/55">
-          <p class="font-serif text-xl sm:text-2xl text-gold-gradient mb-1">
-            May every wish come true, First Lady! ✨
-          </p>
-          <button id="relight-btn" type="button" class="text-xs text-blush-100 hover:text-gold-100 underline underline-offset-4 cursor-pointer mt-1">
-            Relight Candles
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         7. HEARTFELT CLOSING BIRTHDAY LETTER
-         ====================================================================== -->
-    <section id="birthday-letter" class="pb-24 pt-6 px-5 sm:px-8 max-w-3xl mx-auto">
-      <div class="reveal glass-wine rounded-3xl p-8 sm:p-12 text-left border border-gold-300/50">
-        <p class="text-xs uppercase tracking-[0.28em] text-gold-100 mb-3">December 4 • A Letter For You</p>
-        <h2 class="font-serif text-3xl sm:text-4xl text-gold-gradient mb-6">
-          Dearest Emily,
-        </h2>
-        <div class="space-y-4 text-sm sm:text-base text-ivory/90 leading-relaxed font-light">
-          <p>
-            Happy Birthday, my First Lady. Today I'm celebrating everything you are—your warmth, your effortless grace, your radiant smile, and the peaceful energy you bring everywhere you go.
-          </p>
-          <p>
-            As you step into this new year on December 4, my biggest prayer is that God Almighty grants you your heart's deepest desires and brings every single one of your big girlie dreams to life in the most beautiful ways.
-          </p>
-          <p>
-            May this new chapter overflow with laughter, soft moments, answered prayers, and endless reasons to smile. Thank you for being you—and for making my days brighter just by being in them.
-          </p>
-        </div>
-
-        <!-- Easy-to-Edit Signature -->
-        <div class="mt-8 pt-6 border-t border-gold-300/25">
-          <p class="font-serif italic text-lg text-blush-100">Always cheering for you,</p>
-          <p class="text-sm sm:text-base text-gold-100 font-semibold mt-1">Yours Always ❤️</p>
-        </div>
-      </div>
-
-      <footer class="mt-16 text-center text-xs text-blush-100/60">
-        Made with love for Emily • December 4
-      </footer>
-    </section>
-  </main>
-
-  <!-- ========================================================================
-       FULL-SCREEN VIDEO LIGHTBOX MODAL
-       ======================================================================== -->
-  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-wine-950/95 backdrop-blur-md">
-    <div class="relative max-w-md w-full glass-wine rounded-3xl p-4 sm:p-5 border border-gold-300/55">
-      <!-- Close Button -->
-      <button id="video-modal-close" type="button" aria-label="Close video" class="absolute -top-3 -right-3 z-10 w-10 h-10 rounded-full bg-gold-300 text-wine-950 font-bold flex items-center justify-center shadow-lg hover:bg-gold-100 transition cursor-pointer">
-        ✕
-      </button>
-
-      <!-- Video Container -->
-      <div class="relative overflow-hidden rounded-2xl bg-wine-950 aspect-[9/14] flex items-center justify-center mb-4">
-        <video id="modal-video-player" class="w-full h-full object-cover hidden" playsinline loop></video>
-
-        <!-- Fallback Placeholder if local MP4 isn't added yet -->
-        <div id="modal-video-fallback" class="w-full h-full reel-shimmer flex flex-col items-center justify-center p-6 text-center">
-          <div class="w-16 h-16 rounded-full bg-wine-950/60 border border-gold-300/60 flex items-center justify-center text-2xl mb-4">
-            🎬
-          </div>
-          <p id="fallback-title" class="font-serif text-xl text-gold-100 mb-2"></p>
-          <p class="text-xs text-blush-50/80 leading-relaxed max-w-xs">
-            Drop your video file at <span id="fallback-path" class="text-gold-100 font-mono"></span> to play Emily's reel right here.
-          </p>
-        </div>
-      </div>
-
-      <!-- Custom Play/Pause & Mute Controls + Caption -->
-      <div class="flex items-center justify-between gap-3 px-1">
-        <div class="text-left">
-          <p id="modal-video-title" class="text-xs uppercase tracking-[0.2em] text-gold-100"></p>
-          <p id="modal-video-caption" class="font-serif italic text-sm sm:text-base text-blush-50"></p>
-        </div>
-        <div id="modal-video-controls" class="flex items-center gap-2 shrink-0">
-          <button id="video-play-pause" type="button" class="px-3.5 py-2 rounded-full bg-gold-300/20 border border-gold-300/50 text-gold-100 text-xs font-semibold hover:bg-gold-300 hover:text-wine-950 transition cursor-pointer">
-            Pause
-          </button>
-          <button id="video-mute-toggle" type="button" class="px-3.5 py-2 rounded-full bg-wine-800/80 border border-gold-300/40 text-blush-100 text-xs font-semibold hover:border-gold-100 transition cursor-pointer">
-            Mute
-          </button>
-        </div>
-      </div>
+  <!-- Video Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close video">✕</button>
+      <video id="lightbox-video" controls playsinline></video>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
     </div>
   </div>
 
-  <!-- ========================================================================
-       JAVASCRIPT: DATA, AUDIO, VIDEO MODAL, CANVAS & INTERACTIVITY
-       ======================================================================== -->
   <script>
-    /**
-     * ========================================================================
-     * 1. EASY CUSTOMIZATION SECTION
-     * ========================================================================
-     */
-
-    // Set to true if you added your own "song.mp3" file in the same folder
+    // ==============================
+    // EASY CUSTOMIZATION SETTINGS
+    // ==============================
+    // Set to true if you place a song.mp3 file next to index.html
     const USE_CUSTOM_AUDIO = false;
 
-    // 5 Interactive 3D Flip Cards — "Why You're My First Lady"
     const REASONS = [
       {
-        num: "01",
-        icon: "📱",
-        title: "One Call Changes Everything",
-        message: "Your name calling on my phone instantly turns my whole day positive."
+        num: '01',
+        text: 'Your name on my phone calling changes my day to positive.'
       },
       {
-        num: "02",
-        icon: "✨",
-        title: "Your Radiant Smile",
-        message: "Seeing your smiling pictures brings light to the world and to anyone viewing it."
+        num: '02',
+        text: 'Seeing your smiling pictures brings light to the world to anyone viewing it.'
       },
       {
-        num: "03",
-        icon: "🌹",
-        title: "Effortless Grace",
-        message: "The effortless grace, beauty, and peaceful energy you bring into every space you enter."
+        num: '03',
+        text: 'Your presence brings a rare kind of peace and warmth that makes every moment feel effortless.'
       },
       {
-        num: "04",
-        icon: "💖",
-        title: "Unforgettable Warmth",
-        message: "Your laugh, your warmth, and the way you make ordinary moments feel unforgettable."
+        num: '04',
+        text: 'Your heart, your poise, and the way you carry yourself remind me every day why you stand out.'
       },
       {
-        num: "05",
-        icon: "🙏",
-        title: "My Biggest Prayer",
-        message: "My biggest prayer is for God Almighty to grant you your heart's desires and all your big girlie dreams."
+        num: '05',
+        text: "My biggest prayer is for God Almighty to grant you your heart's desire. Your big girlie dreams."
       }
     ];
 
-    // Emily's Video Moments (Videos Only)
-    // Add your real .mp4 files in a "videos/" folder (or update src with your file paths)
+    // ONLY 2 VIDEOS
     const VIDEOS = [
       {
-        src: "videos/video1.mp4",
-        poster: "",
-        title: "Moment 01",
-        caption: "Glowing as always ✨"
+        src: 'videos/video1.mp4',
+        title: 'Reel 01',
+        caption: 'Pure radiance, every single time.'
       },
       {
-        src: "videos/video2.mp4",
-        poster: "",
-        title: "Moment 02",
-        caption: "That smile that lights up the room 🌹"
-      },
-      {
-        src: "videos/video3.mp4",
-        poster: "",
-        title: "Moment 03",
-        caption: "Effortless First Lady energy 👑"
-      },
-      {
-        src: "videos/video4.mp4",
-        poster: "",
-        title: "Moment 04",
-        caption: "Pure joy in motion 💖"
-      },
-      {
-        src: "videos/video5.mp4",
-        poster: "",
-        title: "Moment 05",
-        caption: "Main character every single day ✨"
-      },
-      {
-        src: "videos/video6.mp4",
-        poster: "",
-        title: "Moment 06",
-        caption: "Cheers to December 4 & big girlie dreams 🥂"
+        src: 'videos/video2.mp4',
+        title: 'Reel 02',
+        caption: 'Unmatched grace — my First Lady.'
       }
     ];
 
-    /**
-     * ========================================================================
-     * 2. RENDER 3D FLIP CARDS & VIDEO REELS GALLERY
-     * ========================================================================
-     */
-    function renderReasons() {
-      const grid = document.getElementById("reasons-grid");
-      grid.innerHTML = REASONS.map((item, idx) => `
-        <div class="flip-card reveal" style="transition-delay: ${idx * 80}ms" tabindex="0" role="button" aria-label="Reveal card ${item.num}">
-          <div class="flip-card-inner">
-            <!-- Front -->
-            <div class="flip-card-front glass-wine p-7 flex flex-col items-center justify-center text-center border border-gold-300/45">
-              <span class="text-xs font-semibold tracking-[0.28em] text-gold-100/90 mb-3">${item.num}</span>
-              <div class="w-14 h-14 rounded-full bg-wine-800/80 border border-gold-300/45 flex items-center justify-center text-2xl mb-4">
-                ${item.icon}
-              </div>
-              <h3 class="font-serif text-xl text-gold-100 mb-2">${item.title}</h3>
-              <p class="text-xs uppercase tracking-widest text-blush-100/80 mt-2">Tap to flip ✨</p>
-            </div>
-            <!-- Back -->
-            <div class="flip-card-back p-7 flex flex-col items-center justify-center text-center">
-              <span class="text-xs tracking-[0.25em] text-gold-100/80 mb-2">${item.num}</span>
-              <p class="text-sm sm:text-base text-ivory/95 leading-relaxed font-light">${item.message}</p>
-            </div>
+    // ==============================
+    // RENDER FLIP CARDS
+    // ==============================
+    const reasonsGrid = document.getElementById('reasons-grid');
+    REASONS.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'flip-card';
+      card.innerHTML = `
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="card-num">${item.num}</div>
+            <div class="card-tap">Tap to Reveal</div>
+          </div>
+          <div class="flip-back">
+            <p>${item.text}</p>
           </div>
         </div>
-      `).join("");
+      `;
+      card.addEventListener('click', () => card.classList.toggle('flipped'));
+      reasonsGrid.appendChild(card);
+    });
 
-      grid.querySelectorAll(".flip-card").forEach(card => {
-        const toggleFlip = () => card.classList.toggle("flipped");
-        card.addEventListener("click", toggleFlip);
-        card.addEventListener("keydown", e => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            toggleFlip();
-          }
-        });
-      });
-    }
+    // ==============================
+    // RENDER 2 VIDEO REELS
+    // ==============================
+    const videoGrid = document.getElementById('video-grid');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxVideo = document.getElementById('lightbox-video');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
 
-    function renderVideoGallery() {
-      const gallery = document.getElementById("video-gallery");
-      gallery.innerHTML = VIDEOS.map((vid, idx) => `
-        <div class="reveal group cursor-pointer" style="transition-delay: ${idx * 70}ms" data-video-idx="${idx}" role="button" tabindex="0" aria-label="Play ${vid.title}">
-          <div class="glass-wine p-2.5 sm:p-3.5 rounded-2xl border border-gold-300/40 group-hover:border-gold-100 transition shadow-xl">
-            <!-- Vertical Reel Frame -->
-            <div class="relative overflow-hidden rounded-xl aspect-[9/14] reel-shimmer flex items-center justify-center">
-              ${vid.poster ? `<img src="${vid.poster}" alt="${vid.title}" class="absolute inset-0 w-full h-full object-cover" />` : ""}
-              <!-- Subtle Gradient Overlay -->
-              <div class="absolute inset-0 bg-gradient-to-t from-wine-950/90 via-wine-950/20 to-transparent"></div>
-
-              <!-- Custom Play Button Overlay -->
-              <div class="relative z-10 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-wine-950/65 border-2 border-gold-300/80 flex items-center justify-center shadow-[0_0_24px_rgba(212,175,55,0.35)] group-hover:scale-110 group-hover:bg-gold-300 group-hover:text-wine-950 text-gold-100 transition duration-300">
-                <svg class="w-6 h-6 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </div>
-
-              <!-- Title & Caption Overlay -->
-              <div class="absolute bottom-3 left-3 right-3 z-10 text-left">
-                <p class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-gold-100 font-semibold">${vid.title}</p>
-                <p class="font-serif italic text-xs sm:text-sm text-blush-50/95 line-clamp-2 mt-0.5">${vid.caption}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      `).join("");
-
-      gallery.querySelectorAll("[data-video-idx]").forEach(card => {
-        const open = () => openVideoModal(Number(card.dataset.videoIdx));
-        card.addEventListener("click", open);
-        card.addEventListener("keydown", e => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            open();
-          }
-        });
-      });
-    }
-
-    /**
-     * ========================================================================
-     * 3. FULL-SCREEN VIDEO LIGHTBOX MODAL (AUTO-PAUSES BACKGROUND MUSIC)
-     * ========================================================================
-     */
-    const videoModal = document.getElementById("video-modal");
-    const modalVideo = document.getElementById("modal-video-player");
-    const modalFallback = document.getElementById("modal-video-fallback");
-    const modalControls = document.getElementById("modal-video-controls");
-    const playPauseBtn = document.getElementById("video-play-pause");
-    const muteToggleBtn = document.getElementById("video-mute-toggle");
     let musicWasPlayingBeforeVideo = false;
 
-    function openVideoModal(index) {
-      const vid = VIDEOS[index];
-      document.getElementById("modal-video-title").textContent = vid.title;
-      document.getElementById("modal-video-caption").textContent = vid.caption;
-      document.getElementById("fallback-title").textContent = vid.title;
-      document.getElementById("fallback-path").textContent = vid.src;
+    VIDEOS.forEach((vid) => {
+      const card = document.createElement('div');
+      card.className = 'video-card';
+      card.innerHTML = `
+        <div class="video-thumb-wrap">
+          <video src="${vid.src}" muted loop playsinline preload="metadata"></video>
+          <div class="play-pill">
+            <div class="play-icon">▶</div>
+          </div>
+        </div>
+        <div class="video-meta">
+          <h3>${vid.title}</h3>
+          <p>${vid.caption}</p>
+        </div>
+      `;
 
-      // Pause background music if playing
-      musicWasPlayingBeforeVideo = isMusicPlaying;
-      if (isMusicPlaying) stopMusic();
+      const preview = card.querySelector('video');
+      card.addEventListener('mouseenter', () => preview.play().catch(() => {}));
+      card.addEventListener('mouseleave', () => { preview.pause(); preview.currentTime = 0; });
 
-      // Reset modal state
-      modalVideo.classList.add("hidden");
-      modalFallback.classList.remove("hidden");
-      modalControls.classList.add("hidden");
+      card.addEventListener('click', () => {
+        musicWasPlayingBeforeVideo = isMusicPlaying;
+        if (isMusicPlaying) stopMusic();
 
-      modalVideo.src = vid.src;
-      modalVideo.muted = false;
-      muteToggleBtn.textContent = "Mute";
-      playPauseBtn.textContent = "Pause";
+        lightboxVideo.src = vid.src;
+        lightboxCaption.textContent = vid.caption;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        lightboxVideo.play().catch(() => {});
+      });
 
-      modalVideo.onloadeddata = () => {
-        modalFallback.classList.add("hidden");
-        modalVideo.classList.remove("hidden");
-        modalControls.classList.remove("hidden");
-        modalVideo.play().catch(() => {
-          playPauseBtn.textContent = "Play";
-        });
-      };
+      videoGrid.appendChild(card);
+    });
 
-      modalVideo.onerror = () => {
-        modalVideo.classList.add("hidden");
-        modalFallback.classList.remove("hidden");
-        modalControls.classList.add("hidden");
-      };
-
-      videoModal.classList.remove("hidden");
-      videoModal.classList.add("flex");
+    function closeLightbox() {
+      lightboxVideo.pause();
+      lightboxVideo.removeAttribute('src');
+      lightboxVideo.load();
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      if (musicWasPlayingBeforeVideo) startMusic();
     }
 
-    function closeVideoModal() {
-      modalVideo.pause();
-      modalVideo.removeAttribute("src");
-      modalVideo.load();
-      videoModal.classList.add("hidden");
-      videoModal.classList.remove("flex");
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
 
-      // Resume background music if it was playing before opening the video
-      if (musicWasPlayingBeforeVideo) {
-        startMusic();
+    // ==============================
+    // SECRET ENVELOPE
+    // ==============================
+    const envelopeBtn = document.getElementById('envelope-btn');
+    const secretReveal = document.getElementById('secret-reveal');
+    function openEnvelope() {
+      secretReveal.classList.add('shown');
+      envelopeBtn.textContent = '✨';
+      launchConfetti(40);
+    }
+    envelopeBtn.addEventListener('click', openEnvelope);
+    envelopeBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') openEnvelope();
+    });
+
+    // ==============================
+    // INTERACTIVE CANDLES + CONFETTI
+    // ==============================
+    const candles = Array.from(document.querySelectorAll('.candle'));
+    const blowBtn = document.getElementById('blow-btn');
+    const wishStatus = document.getElementById('wish-status');
+
+    function checkAllCandlesOut() {
+      if (candles.every((c) => c.classList.contains('out'))) {
+        wishStatus.textContent = 'May every single wish come true, First Lady! ✨🥂';
+        blowBtn.textContent = 'Relight Candles ✨';
+        launchConfetti(90);
       }
     }
 
-    document.getElementById("video-modal-close").addEventListener("click", closeVideoModal);
-    videoModal.addEventListener("click", e => {
-      if (e.target === videoModal) closeVideoModal();
+    candles.forEach((candle) => {
+      candle.addEventListener('click', () => {
+        candle.classList.add('out');
+        checkAllCandlesOut();
+      });
     });
 
-    playPauseBtn.addEventListener("click", () => {
-      if (modalVideo.paused) {
-        modalVideo.play().catch(() => {});
-        playPauseBtn.textContent = "Pause";
+    blowBtn.addEventListener('click', () => {
+      const allOut = candles.every((c) => c.classList.contains('out'));
+      if (allOut) {
+        candles.forEach((c) => c.classList.remove('out'));
+        wishStatus.textContent = '';
+        blowBtn.textContent = 'Blow Out Candles 🎂';
       } else {
-        modalVideo.pause();
-        playPauseBtn.textContent = "Play";
+        candles.forEach((c, i) => {
+          setTimeout(() => {
+            c.classList.add('out');
+            if (i === candles.length - 1) checkAllCandlesOut();
+          }, i * 110);
+        });
       }
     });
 
-    muteToggleBtn.addEventListener("click", () => {
-      modalVideo.muted = !modalVideo.muted;
-      muteToggleBtn.textContent = modalVideo.muted ? "Unmute" : "Mute";
-    });
+    // ==============================
+    // MUSIC ENGINE (CUSTOM MP3 OR MUSIC BOX)
+    // ==============================
+    const customAudio = document.getElementById('custom-audio');
+    const musicToggle = document.getElementById('music-toggle');
+    const musicLabel = document.getElementById('music-label');
 
-    /**
-     * ========================================================================
-     * 4. SOFT ROMANTIC MUSIC-BOX ENGINE (WEB AUDIO API + CUSTOM MP3 SUPPORT)
-     * ========================================================================
-     */
-    let audioCtx = null;
-    let musicInterval = null;
     let isMusicPlaying = false;
-    let noteIndex = 0;
+    let audioCtx = null;
+    let melodyTimer = null;
 
+    // Gentle Happy Birthday melody frequencies (Hz)
     const MELODY = [
-      392.00, 440.00, 493.88, 587.33, 523.25, 493.88, 440.00, 392.00,
-      329.63, 392.00, 440.00, 523.25, 493.88, 440.00, 392.00, 329.63
+      [392.0, 0.35], [392.0, 0.2], [440.0, 0.55], [392.0, 0.55], [523.25, 0.55], [493.88, 1.0],
+      [392.0, 0.35], [392.0, 0.2], [440.0, 0.55], [392.0, 0.55], [587.33, 0.55], [523.25, 1.0],
+      [392.0, 0.35], [392.0, 0.2], [783.99, 0.55], [659.25, 0.55], [523.25, 0.55], [493.88, 0.55], [440.0, 0.9],
+      [698.46, 0.35], [698.46, 0.2], [659.25, 0.55], [523.25, 0.55], [587.33, 0.55], [523.25, 1.1]
     ];
 
-    function playMusicBoxNote(freq) {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+    function playMusicBoxLoop() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
 
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
+      let step = 0;
+      function playNext() {
+        if (!isMusicPlaying) return;
+        const [freq, dur] = MELODY[step];
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
 
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
 
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 1.5);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur + 0.05);
+
+        step = (step + 1) % MELODY.length;
+        melodyTimer = setTimeout(playNext, dur * 1000 + 80);
+      }
+      playNext();
     }
 
     function startMusic() {
-      if (isMusicPlaying) return;
-      const customAudio = document.getElementById("custom-song");
-
-      if (USE_CUSTOM_AUDIO && customAudio) {
+      isMusicPlaying = true;
+      musicLabel.textContent = 'Music: On';
+      if (USE_CUSTOM_AUDIO) {
         customAudio.play().catch(() => {});
       } else {
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!audioCtx) audioCtx = new AudioContextClass();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          playMusicBoxNote(MELODY[noteIndex % MELODY.length]);
-          noteIndex++;
-          musicInterval = setInterval(() => {
-            playMusicBoxNote(MELODY[noteIndex % MELODY.length]);
-            noteIndex++;
-          }, 740);
-        } catch (e) {}
+        clearTimeout(melodyTimer);
+        playMusicBoxLoop();
       }
-
-      isMusicPlaying = true;
-      document.getElementById("music-eq").classList.add("playing");
-      document.getElementById("music-label").textContent = "Pause Music";
     }
 
     function stopMusic() {
-      if (!isMusicPlaying) return;
-      const customAudio = document.getElementById("custom-song");
-      if (USE_CUSTOM_AUDIO && customAudio) {
-        customAudio.pause();
-      } else if (musicInterval) {
-        clearInterval(musicInterval);
-        musicInterval = null;
-      }
       isMusicPlaying = false;
-      document.getElementById("music-eq").classList.remove("playing");
-      document.getElementById("music-label").textContent = "Play Music";
+      musicLabel.textContent = 'Music: Off';
+      if (USE_CUSTOM_AUDIO) {
+        customAudio.pause();
+      } else {
+        clearTimeout(melodyTimer);
+      }
     }
 
-    /**
-     * ========================================================================
-     * 5. AMBIENT FLOATING SPARKLES & HEARTS + CONFETTI ENGINE
-     * ========================================================================
-     */
-    const ambientCanvas = document.getElementById("ambient-canvas");
-    const ambientCtx = ambientCanvas.getContext("2d");
-    const confettiCanvas = document.getElementById("confetti-canvas");
-    const confettiCtx = confettiCanvas.getContext("2d");
-    let ambientParticles = [];
-    let confettiPieces = [];
-    let lastScrollY = window.scrollY;
-    let scrollBoost = 0;
+    musicToggle.addEventListener('click', () => {
+      if (isMusicPlaying) stopMusic();
+      else startMusic();
+    });
 
-    function resizeCanvases() {
-      ambientCanvas.width = window.innerWidth;
-      ambientCanvas.height = window.innerHeight;
-      confettiCanvas.width = window.innerWidth;
-      confettiCanvas.height = window.innerHeight;
-    }
+    // Welcome Gate Enter
+    const welcomeGate = document.getElementById('welcome-gate');
+    document.getElementById('enter-btn').addEventListener('click', () => {
+      welcomeGate.classList.add('hidden');
+      startMusic();
+      launchConfetti(60);
+    });
 
-    function initAmbientParticles() {
-      ambientParticles = [];
-      const count = window.innerWidth < 640 ? 28 : 48;
-      for (let i = 0; i < count; i++) {
-        const isHeart = i % 4 === 0;
-        ambientParticles.push({
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * window.innerHeight,
-          size: isHeart ? 5 + Math.random() * 4 : 1.3 + Math.random() * 2.2,
-          speedY: 0.25 + Math.random() * 0.5,
-          speedX: (Math.random() - 0.5) * 0.35,
-          alpha: 0.25 + Math.random() * 0.5,
-          isHeart,
-          angle: Math.random() * Math.PI * 2,
-          spin: (Math.random() - 0.5) * 0.015
+    // ==============================
+    // SCROLL REVEAL
+    // ==============================
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
         });
-      }
+      },
+      { threshold: 0.14 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // ==============================
+    // FLOATING SPARKLES + CONFETTI CANVAS
+    // ==============================
+    const canvas = document.getElementById('sparkle-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
     }
+    window.addEventListener('resize', resize);
+    resize();
 
-    function drawMiniHeart(ctx, size) {
-      ctx.beginPath();
-      ctx.moveTo(0, size * 0.3);
-      ctx.bezierCurveTo(-size, -size * 0.4, -size * 0.5, -size, 0, -size * 0.35);
-      ctx.bezierCurveTo(size * 0.5, -size, size, -size * 0.4, 0, size * 0.3);
-      ctx.fill();
-    }
+    const sparkles = Array.from({ length: 42 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 2 + 0.8,
+      vy: -(Math.random() * 0.35 + 0.15),
+      alpha: Math.random() * 0.6 + 0.2
+    }));
 
-    function animateAmbient() {
-      ambientCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
-      scrollBoost *= 0.92;
+    const confetti = [];
+    const CONFETTI_COLORS = ['#f8e1a6', '#e6c27a', '#ff8fb8', '#f7c6d9', '#ffffff'];
 
-      for (const p of ambientParticles) {
-        p.y += p.speedY + scrollBoost * 0.1;
-        p.x += p.speedX + Math.sin(p.angle) * 0.2;
-        p.angle += p.spin;
-
-        if (p.y > ambientCanvas.height + 15) {
-          p.y = -15;
-          p.x = Math.random() * ambientCanvas.width;
-        }
-        if (p.y < -20) p.y = ambientCanvas.height + 10;
-
-        ambientCtx.save();
-        ambientCtx.translate(p.x, p.y);
-        ambientCtx.globalAlpha = p.alpha;
-
-        if (p.isHeart) {
-          ambientCtx.fillStyle = "#F7C6D9";
-          drawMiniHeart(ambientCtx, p.size);
-        } else {
-          ambientCtx.fillStyle = "#F3D58D";
-          ambientCtx.beginPath();
-          ambientCtx.arc(0, 0, p.size, 0, Math.PI * 2);
-          ambientCtx.fill();
-        }
-        ambientCtx.restore();
-      }
-      requestAnimationFrame(animateAmbient);
-    }
-
-    function launchConfetti(count = 95) {
-      const colors = ["#D4AF37", "#F3D58D", "#F7C6D9", "#FCE4EC", "#FFF8F2"];
+    function launchConfetti(count) {
       for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 4 + Math.random() * 9;
-        confettiPieces.push({
-          x: window.innerWidth / 2 + (Math.random() - 0.5) * 140,
-          y: window.innerHeight * 0.42,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 5,
-          size: 5 + Math.random() * 6,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rotation: Math.random() * 360,
-          vRot: (Math.random() - 0.5) * 12,
+        confetti.push({
+          x: W / 2 + (Math.random() - 0.5) * 260,
+          y: H * 0.45,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -(Math.random() * 9 + 3),
+          size: Math.random() * 6 + 4,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 10,
           life: 1
         });
       }
     }
 
-    function animateConfetti() {
-      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      confettiPieces = confettiPieces.filter(c => c.life > 0.02);
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
 
-      for (const c of confettiPieces) {
+      sparkles.forEach((s) => {
+        s.y += s.vy;
+        if (s.y < -10) {
+          s.y = H + 10;
+          s.x = Math.random() * W;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(248, 225, 166, ${s.alpha})`;
+        ctx.fill();
+      });
+
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
         c.x += c.vx;
         c.y += c.vy;
         c.vy += 0.22;
-        c.vx *= 0.99;
-        c.rotation += c.vRot;
-        c.life -= 0.012;
+        c.rot += c.vrot;
+        c.life -= 0.011;
 
-        confettiCtx.save();
-        confettiCtx.translate(c.x, c.y);
-        confettiCtx.rotate((c.rotation * Math.PI) / 180);
-        confettiCtx.globalAlpha = Math.max(0, c.life);
-        confettiCtx.fillStyle = c.color;
-        confettiCtx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
-        confettiCtx.restore();
+        if (c.life <= 0) {
+          confetti.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate((c.rot * Math.PI) / 180);
+        ctx.globalAlpha = c.life;
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+        ctx.restore();
       }
-      requestAnimationFrame(animateConfetti);
+
+      requestAnimationFrame(animate);
     }
-
-    /**
-     * ========================================================================
-     * 6. SCROLL PROGRESS, MYSTERY ENVELOPE & INTERACTIVE CANDLES
-     * ========================================================================
-     */
-    window.addEventListener("scroll", () => {
-      const delta = window.scrollY - lastScrollY;
-      scrollBoost = Math.max(-12, Math.min(12, delta));
-      lastScrollY = window.scrollY;
-
-      // Update thin gold scroll-progress bar
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-      document.getElementById("scroll-progress-bar").style.width = `${progress}%`;
-    }, { passive: true });
-
-    window.addEventListener("resize", () => {
-      resizeCanvases();
-      initAmbientParticles();
-    });
-
-    window.addEventListener("DOMContentLoaded", () => {
-      renderReasons();
-      renderVideoGallery();
-      resizeCanvases();
-      initAmbientParticles();
-      animateAmbient();
-      animateConfetti();
-
-      // Welcome Gate
-      const welcomeGate = document.getElementById("welcome-gate");
-      document.getElementById("enter-world-btn").addEventListener("click", () => {
-        welcomeGate.classList.add("opened");
-        launchConfetti(115);
-        startMusic();
-      });
-
-      // Music Toggle
-      document.getElementById("music-toggle-btn").addEventListener("click", () => {
-        if (isMusicPlaying) stopMusic();
-        else startMusic();
-      });
-
-      // Hero Confetti Button
-      document.getElementById("hero-confetti-btn").addEventListener("click", () => {
-        launchConfetti(90);
-      });
-
-      // Mystery Envelope Reveal
-      const mysteryEnvelope = document.getElementById("mystery-envelope");
-      let mysteryOpened = false;
-      const openMystery = () => {
-        if (mysteryOpened) return;
-        mysteryOpened = true;
-        document.getElementById("mystery-locked").classList.add("hidden");
-        document.getElementById("mystery-revealed").classList.remove("hidden");
-        launchConfetti(110);
-      };
-      mysteryEnvelope.addEventListener("click", openMystery);
-      mysteryEnvelope.addEventListener("keydown", e => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openMystery();
-        }
-      });
-
-      // Interactive Cake Candles
-      const candleGroups = document.querySelectorAll(".candle-group");
-      const extinguished = [false, false, false];
-      const blowBtn = document.getElementById("blow-candles-btn");
-      const wishBanner = document.getElementById("wish-granted-banner");
-      const cakeInstruction = document.getElementById("cake-instruction");
-
-      function extinguishCandle(index) {
-        if (extinguished[index]) return;
-        extinguished[index] = true;
-        const group = candleGroups[index];
-        group.querySelectorAll(".candle-flame").forEach(f => f.classList.add("out"));
-        const smoke = group.querySelector(".smoke-wisp");
-        smoke.classList.remove("rising");
-        void smoke.offsetWidth;
-        smoke.classList.add("rising");
-
-        if (extinguished.every(Boolean)) {
-          launchConfetti(130);
-          cakeInstruction.textContent = "Your wish is on its way to the stars ✨";
-          blowBtn.classList.add("hidden");
-          wishBanner.classList.remove("hidden");
-        }
-      }
-
-      candleGroups.forEach((group, idx) => {
-        group.addEventListener("click", () => extinguishCandle(idx));
-      });
-
-      blowBtn.addEventListener("click", () => {
-        [0, 1, 2].forEach((idx, i) => {
-          setTimeout(() => extinguishCandle(idx), i * 180);
-        });
-      });
-
-      document.getElementById("relight-btn").addEventListener("click", () => {
-        extinguished.fill(false);
-        candleGroups.forEach(group => {
-          group.querySelectorAll(".candle-flame").forEach(f => f.classList.remove("out"));
-          group.querySelector(".smoke-wisp").classList.remove("rising");
-        });
-        blowBtn.classList.remove("hidden");
-        wishBanner.classList.add("hidden");
-        cakeInstruction.textContent = "Close your eyes, make a wish for your new year, and tap each candle (or the button below) to blow them out.";
-      });
-
-      // Scroll Reveal IntersectionObserver
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      }, { threshold: 0.14 });
-
-      document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
-    });
+    animate();
   </script>
 </body>
 </html>
